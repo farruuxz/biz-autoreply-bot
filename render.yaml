@@ -1,0 +1,26 @@
+# Render Blueprint: demo page, /api/ask and the Telegram bot (webhook) in one free web service.
+# Free instances sleep after ~15 minutes without visitors; the first message after that
+# waits about a minute. The disk is temporary, so the question log starts again after a restart.
+services:
+  - type: web
+    name: biz-autoreply-bot
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # The demo salon. Put your own knowledge.yaml in the repo and change this to it.
+      - key: KNOWLEDGE_FILE
+        value: knowledge.example.yaml
+      - key: DATABASE_PATH
+        value: data/bot.db
+      - key: RUN_BOT_IN_WEB
+        value: "true"
+      # Filled in on Render's page when you deploy; leave empty to run without them.
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ADMIN_CHAT_ID
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false

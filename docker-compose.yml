@@ -1,0 +1,28 @@
+# web: demo page and /api/ask on http://localhost:8000
+# bot: the Telegram bot (polling); start it with `docker compose --profile bot up`
+services:
+  web:
+    build: .
+    env_file: .env
+    environment:
+      RUN_BOT_IN_WEB: "false"
+    ports: ["8000:8000"]
+    volumes:
+      - ./knowledge.yaml:/app/knowledge.yaml:ro
+      - data:/app/data
+    restart: unless-stopped
+
+  bot:
+    build: .
+    command: ["python", "-m", "app.bot"]
+    env_file: .env
+    volumes:
+      - ./knowledge.yaml:/app/knowledge.yaml:ro
+      - data:/app/data
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+    profiles: [bot]
+
+volumes:
+  data:

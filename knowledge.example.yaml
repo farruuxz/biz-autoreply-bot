@@ -1,0 +1,109 @@
+# Knowledge file of a business. Copy it to knowledge.yaml and write your own data.
+# The bot answers ONLY from this file. Write each text in Uzbek (Latin) and Russian;
+# Uzbek Cyrillic answers are made automatically.
+#
+# Bilim fayli. knowledge.yaml nomi bilan nusxa oling va o'z ma'lumotlaringizni yozing.
+# Файл знаний. Скопируйте в knowledge.yaml и впишите свои данные.
+#
+# This example is a made-up beauty salon.
+
+business:
+  name: "Nafis go'zallik saloni"
+  about:
+    uz: "Nafis — ayollar uchun go'zallik saloni: soch, tirnoq, qosh va kiprik xizmatlari."
+    ru: "Нафис — салон красоты для женщин: волосы, ногти, брови и ресницы."
+  address:
+    uz: "Toshkent, Namuna ko'chasi, 12-uy, 1-qavat"
+    ru: "Ташкент, улица Намуна, дом 12, 1-й этаж"
+  landmark:
+    uz: "Namuna bozori ro'parasida"
+    ru: "напротив рынка Намуна"
+  map_url: null              # e.g. a Yandex Maps or Google Maps link
+  hours:
+    uz: "har kuni 9:00 dan 21:00 gacha, dushanba dam olish kuni"
+    ru: "каждый день с 9:00 до 21:00, понедельник выходной"
+  phone: "+998 00 000 00 00"
+  instagram: "@nafis_demo"
+  currency:
+    uz: "so'm"
+    ru: "сум"
+
+# Services or products with prices. keywords: other words customers use for it.
+items:
+  - name: { uz: "Ayollar soch olish", ru: "Женская стрижка" }
+    price: 120000
+    price_from: true
+    note: { uz: "narx soch uzunligiga bog'liq", ru: "цена зависит от длины волос" }
+    duration_min: 60
+    keywords: [soch kesish, strijka, стричь, подстричься, soch turmagi]
+
+  - name: { uz: "Soch bo'yash", ru: "Окрашивание волос" }
+    price: 350000
+    price_from: true
+    note: { uz: "bo'yoq narxi bilan", ru: "с учётом краски" }
+    duration_min: 150
+    keywords: [bo'yoq, kraska, покраска, окраска, rang]
+
+  - name: { uz: "Manikyur va gel lak", ru: "Маникюр с гель-лаком" }
+    price: 150000
+    duration_min: 90
+    keywords: [tirnoq, nogot, ногти, gel lak, shellak, шеллак]
+
+  - name: { uz: "Pedikyur", ru: "Педикюр" }
+    price: 180000
+    duration_min: 90
+    keywords: [oyoq tirnoq, педикюр]
+
+  - name: { uz: "Qosh to'g'rilash", ru: "Коррекция бровей" }
+    price: 60000
+    duration_min: 30
+    keywords: [qosh, brovi, брови]
+
+  - name: { uz: "Kiprik o'stirish", ru: "Наращивание ресниц" }
+    price: 250000
+    duration_min: 120
+    keywords: [kiprik, resnitsa, ресницы]
+
+# Frequent questions. Give a few wordings of each question.
+faq:
+  - questions:
+      uz: ["Kartadan to'lasa bo'ladimi?", "Click yoki Payme bilan to'lov bormi?", "Naqd pul shartmi?"]
+      ru: ["Можно оплатить картой?", "Принимаете Click или Payme?", "Только наличные?"]
+    answer:
+      uz: "Ha, naqd pul, Uzcard, Humo, Click va Payme orqali to'lash mumkin."
+      ru: "Да, можно оплатить наличными, Uzcard, Humo, Click или Payme."
+
+  - questions:
+      uz: ["Qanday yozilsam bo'ladi?", "Navbatga yozilish kerakmi?", "Oldindan yozilish", "Ertaga yozilsam bo'ladimi?"]
+      ru: ["Как записаться?", "Нужна ли запись?", "Можно записаться на завтра?", "Запись"]
+    answer:
+      uz: "Oldindan yozilgan ma'qul. Shu yerda qulay kun va vaqtni yozing, administrator bo'sh vaqtni tasdiqlaydi. Yoki qo'ng'iroq qiling: +998 00 000 00 00."
+      ru: "Лучше записаться заранее. Напишите здесь удобный день и время, администратор подтвердит свободное окно. Или позвоните: +998 00 000 00 00."
+
+  - questions:
+      uz: ["Mashina qo'yish joyi bormi?", "Parkovka bormi?"]
+      ru: ["Есть парковка?", "Где поставить машину?"]
+    answer:
+      uz: "Ha, salon oldida bepul to'xtash joyi bor."
+      ru: "Да, перед салоном есть бесплатная парковка."
+
+  - questions:
+      uz: ["Erkaklar uchun xizmat bormi?", "Erkaklar soch oladimi?"]
+      ru: ["Мужчин обслуживаете?", "Мужская стрижка есть?"]
+    answer:
+      uz: "Kechirasiz, salonimiz faqat ayollar uchun."
+      ru: "К сожалению, наш салон только для женщин."
+
+  - questions:
+      uz: ["Chegirma bormi?", "Aksiya bormi?", "Skidka"]
+      ru: ["Есть скидки?", "Какие акции?"]
+    answer:
+      uz: "Tug'ilgan kuningizda barcha xizmatlarga 10% chegirma. Pasport yoki ID-kartani ko'rsatish kifoya."
+      ru: "В день рождения скидка 10% на все услуги. Достаточно показать паспорт или ID-карту."
+
+  - questions:
+      uz: ["Uyga chiqib xizmat qilasizlarmi?", "Uyga kelasizlarmi?"]
+      ru: ["Выезжаете на дом?", "Есть выезд на дом?"]
+    answer:
+      uz: "Yo'q, xizmatlar faqat salonda ko'rsatiladi."
+      ru: "Нет, мы работаем только в салоне."

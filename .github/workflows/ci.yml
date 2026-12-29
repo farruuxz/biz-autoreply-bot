@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t biz-autoreply-bot .
+      - name: Container starts and answers
+        run: |
+          docker run -d --name app -p 10000:10000 -e PORT=10000 \
+            -e KNOWLEDGE_FILE=knowledge.example.yaml biz-autoreply-bot
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:10000/health && break
+            sleep 1
+          done
+          curl -fsS -X POST http://localhost:10000/api/ask \
+            -H 'Content-Type: application/json' \
+            -d '{"question":"Сколько стоит стрижка?"}' | tee answer.json
+          grep -q '"answered_by":"rule"' answer.json
+      - if: failure()
+        run: docker logs app
